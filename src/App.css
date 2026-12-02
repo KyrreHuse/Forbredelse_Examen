@@ -1,0 +1,80 @@
+/* Brukerstøtte – stilark. Fargene er samlet som variabler øverst. */
+:root {
+  --bakgrunn: #eef1f4;
+  --flate: #ffffff;
+  --tekst: #1c2530;
+  --dempet: #5b6776;
+  --linje: #d5dbe2;
+  --aksent: #1f4e8c;
+  --aksent-mork: #173b6a;
+  --feil: #b3261e;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--tekst);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bakgrunn); line-height: 1.45; }
+.side { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+
+.topp { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.01em; }
+.undertittel { margin: 2px 0 0; color: var(--dempet); }
+
+/* Oversikt: en sammenhengende stripe med tall */
+.oversikt { display: flex; flex-wrap: wrap; border: 1px solid var(--linje); border-radius: 6px; background: var(--flate); margin-bottom: 16px; overflow: hidden; }
+.oversikt button { flex: 1 1 140px; padding: 14px 16px; border: 0; border-right: 1px solid var(--linje); background: none; text-align: left; font: inherit; color: var(--dempet); cursor: pointer; }
+.oversikt button:last-child { border-right: 0; }
+.oversikt button:hover { background: #f6f8fa; }
+.oversikt .tall { display: block; font-size: 1.8rem; font-weight: 600; color: var(--tekst); line-height: 1.1; }
+.oversikt .varsel .tall { color: var(--feil); }
+
+.filtre { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--dempet); font-weight: 600; }
+input, select, textarea { font: inherit; font-weight: 400; color: var(--tekst); padding: 8px 10px; border: 1px solid var(--linje); border-radius: 4px; background: var(--flate); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--aksent); outline-offset: 1px; }
+
+button { font: inherit; cursor: pointer; }
+.primaer { background: var(--aksent); color: #fff; border: 0; padding: 9px 18px; border-radius: 4px; font-weight: 600; }
+.primaer:hover { background: var(--aksent-mork); }
+.sekundaer { background: var(--flate); border: 1px solid var(--linje); padding: 9px 18px; border-radius: 4px; }
+.liten { background: var(--flate); border: 1px solid var(--linje); padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; }
+.liten:hover { border-color: var(--aksent); color: var(--aksent); }
+
+/* Tabell */
+.tabell-ramme { overflow-x: auto; background: var(--flate); border: 1px solid var(--linje); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th { text-align: left; font-size: 0.8rem; color: var(--dempet); padding: 10px 12px; border-bottom: 1px solid var(--linje); background: #f6f8fa; }
+td { padding: 12px; border-bottom: 1px solid var(--linje); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+tr.avsluttet td { color: var(--dempet); }
+td.id { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--dempet); }
+td.dato { white-space: nowrap; color: var(--dempet); font-size: 0.85rem; }
+td.handlinger { white-space: nowrap; display: flex; gap: 6px; }
+.beskrivelse { color: var(--dempet); font-size: 0.85rem; max-width: 46ch; }
+.losning { margin-top: 4px; font-size: 0.85rem; color: #2d6a4f; }
+.tom { padding: 32px; text-align: center; color: var(--dempet); background: var(--flate); border: 1px dashed var(--linje); border-radius: 6px; }
+.skjult { position: absolute; left: -9999px; }
+
+/* Merker for status og prioritet */
+.merke { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.status-åpen { background: #fff1d6; color: #7a4b00; }
+.status-under-arbeid { background: #dce9fa; color: #174477; }
+.status-avsluttet { background: #e3eee7; color: #2d6a4f; }
+.prio-lav { background: #eef1f4; color: var(--dempet); }
+.prio-middels { background: #e6e9f5; color: #34408a; }
+.prio-høy { background: #fde3cf; color: #8a3a00; }
+.prio-kritisk { background: var(--feil); color: #fff; }
+
+/* Dialog */
+.bakteppe { position: fixed; inset: 0; background: rgba(20, 28, 38, 0.5); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.dialog { background: var(--flate); border-radius: 8px; padding: 24px; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; }
+.dialog h2 { margin: 0 0 16px; }
+.dialog form { display: grid; gap: 14px; }
+.rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.feil { color: var(--feil); font-weight: 400; }
+.knapperad { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .filtre { grid-template-columns: 1fr 1fr; }
+  .filtre label:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
