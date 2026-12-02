@@ -5,7 +5,6 @@ import {
   STATUSER,
   PRIORITETER,
   hentSaker,
-  lagreSaker,
   opprettSak,
   oppdaterSak,
 } from "./lager/saksLager.js";
@@ -15,8 +14,10 @@ import {
  * og sender data og handlinger videre til underkomponentene.
  */
 export default function App() {
-  // Lazy initialisering: hentSaker() kjøres bare én gang ved oppstart.
-  const [saker, setSaker] = useState(hentSaker);
+  // Sakene hentes fra databasen via API-et. Listen er tom til svaret er kommet.
+  const [saker, setSaker] = useState([]);
+  const [laster, setLaster] = useState(true);
+  const [feilmelding, setFeilmelding] = useState("");
 
   // Filtre og sortering
   const [sok, setSok] = useState("");
@@ -28,10 +29,22 @@ export default function App() {
   // sak = undefined betyr «ny sak».
   const [dialog, setDialog] = useState(null);
 
-  // Lagre til datalaget hver gang listen endres.
+  // Henter alle saker på nytt fra databasen og oppdaterer visningen.
+  async function lastSaker() {
+    try {
+      setSaker(await hentSaker());
+      setFeilmelding("");
+    } catch (feil) {
+      setFeilmelding(feil.message);
+    } finally {
+      setLaster(false);
+    }
+  }
+
+  // Hent sakene når siden åpnes.
   useEffect(() => {
-    lagreSaker(saker);
-  }, [saker]);
+    lastSaker();
+  }, []);
 
   // Tall til oversikten øverst.
   const tall = useMemo(
@@ -67,18 +80,29 @@ export default function App() {
   }, [saker, sok, statusFilter, prioFilter, sortering]);
 
   // Kalles av skjemaet: oppretter eller oppdaterer avhengig av om saken finnes.
-  function haandterLagre(data) {
-    if (dialog.sak) {
-      setSaker((liste) => oppdaterSak(liste, dialog.sak.id, data));
-    } else {
-      setSaker((liste) => opprettSak(liste, { ...data, status: "Åpen" }));
+  // Dialogen holdes åpen hvis serveren svarer med feil, slik at ingenting går tapt.
+  async function haandterLagre(data) {
+    try {
+      if (dialog.sak) {
+        await oppdaterSak(dialog.sak.id, data);
+      } else {
+        await opprettSak({ ...data, status: "Åpen" });
+      }
+      await lastSaker();
+      setDialog(null);
+    } catch (feil) {
+      setFeilmelding(feil.message);
     }
-    setDialog(null);
   }
 
   // Gjenåpne: bytter status direkte uten dialog.
-  function gjenapne(sak) {
-    setSaker((liste) => oppdaterSak(liste, sak.id, { status: "Åpen" }));
+  async function gjenapne(sak) {
+    try {
+      await oppdaterSak(sak.id, { status: "Åpen" });
+      await lastSaker();
+    } catch (feil) {
+      setFeilmelding(feil.message);
+    }
   }
 
   return (
@@ -146,6 +170,13 @@ export default function App() {
           </select>
         </label>
       </section>
+
+      {feilmelding && (
+        <p className="feil" role="alert">
+          {feilmelding}
+        </p>
+      )}
+      {laster && <p className="tom">Henter saker …</p>}
 
       <SakTabell
         saker={synligeSaker}
