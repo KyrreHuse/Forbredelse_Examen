@@ -48,7 +48,7 @@ tr:last-child td { border-bottom: 0; }
 tr.avsluttet td { color: var(--dempet); }
 td.id { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--dempet); }
 td.dato { white-space: nowrap; color: var(--dempet); font-size: 0.85rem; }
-td.handlinger { white-space: nowrap; display: flex; gap: 6px; }
+.handlinger { white-space: nowrap; display: flex; gap: 6px; }
 .beskrivelse { color: var(--dempet); font-size: 0.85rem; max-width: 46ch; }
 .losning { margin-top: 4px; font-size: 0.85rem; color: #2d6a4f; }
 .tom { padding: 32px; text-align: center; color: var(--dempet); background: var(--flate); border: 1px dashed var(--linje); border-radius: 6px; }
@@ -78,3 +78,35 @@ td.handlinger { white-space: nowrap; display: flex; gap: 6px; }
   .filtre label:first-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Oppgave 4: oversikt over saker med høy prioritet ---------- */
+
+/* Faner (Alle saker / Høy prioritet) */
+.faner { display: flex; gap: 4px; border-bottom: 1px solid var(--linje); margin-bottom: 16px; }
+.fane { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 16px; margin-bottom: -1px; color: var(--dempet); font-weight: 600; }
+.fane:hover { color: var(--tekst); }
+.fane.aktiv { color: var(--aksent); border-bottom-color: var(--aksent); }
+.fane.haster.aktiv { color: var(--feil); border-bottom-color: var(--feil); }
+.teller { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 4px; border-radius: 10px; background: var(--linje); color: var(--tekst); font-size: 0.8rem; text-align: center; }
+.fane.haster .teller { background: var(--feil); color: #fff; }
+
+/* Sammendrag og verktøylinje */
+.hast { margin-bottom: 16px; }
+.hast-sammendrag { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 12px 16px; margin-bottom: 12px; background: var(--flate); border: 1px solid var(--linje); border-left: 4px solid var(--feil); border-radius: 6px; color: var(--dempet); }
+.hast-sammendrag strong { color: var(--tekst); font-size: 1.15rem; }
+.hast-sammendrag .advarsel, .hast-sammendrag .advarsel strong { color: var(--feil); }
+.hast-verktoy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
+.avkryssing { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 9px; }
+.avkryssing input { padding: 0; }
+.oppdatert { margin-left: auto; color: var(--dempet); font-size: 0.85rem; padding-bottom: 10px; }
+
+/* Rader i hastevisningen: farget kant etter prioritet */
+tr.rad-kritisk td:first-child { box-shadow: inset 4px 0 0 var(--feil); background: #fdf3f2; }
+tr.rad-høy td:first-child { box-shadow: inset 4px 0 0 #d9772b; }
+tr.rad-kritisk td { background: #fdf3f2; }
+
+/* Ventetid og responsfrist */
+td.ventetid { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.over-frist { color: var(--feil); font-weight: 600; }
+.frist-tekst { font-size: 0.78rem; font-weight: 600; }
+.utildelt { background: #fde3cf; color: #8a3a00; }

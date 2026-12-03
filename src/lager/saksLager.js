@@ -45,3 +45,11 @@ export function opprettSak(data) {
 export function oppdaterSak(id, endringer) {
   return kall(`/api/saker/${id}`, { method: "PATCH", body: JSON.stringify(endringer) });
 }
+
+/**
+ * Henter alle AKTIVE saker med høy prioritet (Kritisk og Høy), ferdig sortert
+ * av serveren: Kritisk først, og innen hver prioritet den som har ventet lengst. (Oppgave 4)
+ */
+export function hentHoyPrioritet() {
+  return kall("/api/saker/hoy-prioritet");
+}

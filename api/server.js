@@ -9,7 +9,7 @@ const STATUSER = ["Åpen", "Under arbeid", "Avsluttet"];
 const PRIORITETER = ["Lav", "Middels", "Høy", "Kritisk"];
 
 const pool = mysql.createPool({
-  host: "localhost",
+  socketPath: "/var/run/mysqld/mysqld.sock",
   user: process.env.DB_USER || "appuser",
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || "gronnbank",
@@ -80,6 +80,20 @@ function valider(d, ny, eksisterende = {}) {
 // Hent alle saker
 app.get("/api/saker", trygg(async (req, res) => {
   const [rader] = await pool.query("SELECT * FROM saker ORDER BY oppdatert DESC");
+  res.json(rader.map(tilSak));
+}));
+
+// Oppgave 4: hent alle AKTIVE saker med høy prioritet (Kritisk og Høy).
+// Sortert med Kritisk først, og innen hver prioritet den som har ventet lengst (eldst først).
+// VIKTIG: denne ruten må ligge FØR «/api/saker/:id». Ellers tolkes «hoy-prioritet» som et saksnummer.
+const HOY_PRIORITET = ["Kritisk", "Høy"];
+app.get("/api/saker/hoy-prioritet", trygg(async (req, res) => {
+  const [rader] = await pool.query(
+    `SELECT * FROM saker
+      WHERE prioritet IN (?) AND status <> 'Avsluttet'
+      ORDER BY FIELD(prioritet, 'Kritisk', 'Høy'), opprettet ASC`,
+    [HOY_PRIORITET]
+  );
   res.json(rader.map(tilSak));
 }));
 
